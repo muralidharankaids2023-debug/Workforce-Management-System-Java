@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <title>Employee Dashboard | WMS</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2>WMS Employee</h2>
+
+        <nav>
+
+            <button class="nav-btn active"
+                    onclick="showSection('dashboard', this)">
+                Dashboard
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('profile', this)">
+                My Profile
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('leaves', this)">
+                Leave Management
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('holidays', this)">
+                Holidays
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('timesheets', this)">
+                Timesheets
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('payslips', this)">
+                Payslips
+            </button>
+
+        </nav>
+
+        <form th:action="@{/logout}" method="post">
+
+            <button class="logout-btn" type="submit">
+                Logout
+            </button>
+
+        </form>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+
+            <h1>Employee Dashboard</h1>
+
+            <p id="welcome-message">Welcome back, Employee!</p>
+
+        </header>
+
+        <p id="error-message" role="alert"></p>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="section">
+
+            <div class="cards">
+
+                <div class="stat-card">
+                    <p>Total Leave Requests</p>
+                    <h2 id="leave-count">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Approved Leaves</p>
+                    <h2 id="approved-leave-count">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Holidays</p>
+                    <h2 id="holiday-count">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Working Hours</p>
+                    <h2 id="working-hours">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Available Payslips</p>
+                    <h2 id="payslip-count">--</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Workforce Overview</h2>
+
+                <p>
+                    Manage your leave requests, working hours
+                    and payslips from one place.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MY PROFILE -->
+
+        <section id="profile" class="section" hidden>
+
+            <h2>My Profile</h2>
+
+            <div id="profile-content" class="panel">
+            </div>
+
+        </section>
+
+
+        <!-- LEAVE MANAGEMENT -->
+
+        <section id="leaves" class="section" hidden>
+
+            <h2>Leave Management</h2>
+
+            <div class="panel">
+
+                <h2>Apply for Leave</h2>
+
+                <form id="leave-form">
+
+                    <div class="form-grid">
+
+                        <select id="leave-type" required>
+
+                            <option value="">
+                                Select Leave Type
+                            </option>
+
+                            <option value="Sick Leave">
+                                Sick Leave
+                            </option>
+
+                            <option value="Casual Leave">
+                                Casual Leave
+                            </option>
+
+                            <option value="Annual Leave">
+                                Annual Leave
+                            </option>
+
+                            <option value="Personal Leave">
+                                Personal Leave
+                            </option>
+
+                        </select>
+
+                        <div>
+
+                            <label for="leave-start-date">
+                                Start Date
+                            </label>
+
+                            <input type="date"
+                                   id="leave-start-date"
+                                   required>
+
+                        </div>
+
+                        <div>
+
+                            <label for="leave-end-date">
+                                End Date
+                            </label>
+
+                            <input type="date"
+                                   id="leave-end-date"
+                                   required>
+
+                        </div>
+
+                        <textarea id="leave-reason"
+                                  placeholder="Enter reason for leave"
+                                  rows="4"
+                                  maxlength="1000"
+                                  required></textarea>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Apply Leave
+                    </button>
+
+                    <button type="reset" class="secondary-btn">
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>My Leave History</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Leave Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="leave-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOLIDAYS -->
+
+        <section id="holidays" class="section" hidden>
+
+            <h2>Holiday List</h2>
+
+            <div class="panel">
+
+                <h2>Company Holidays</h2>
+
+                <p>View the list of company holidays.</p>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Holiday Name</th>
+                            <th>Date</th>
+                            <th>Day</th>
+                            <th>Description</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="holiday-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIMESHEETS -->
+
+        <section id="timesheets" class="section" hidden>
+
+            <h2>Timesheet Management</h2>
+
+            <div class="panel">
+
+                <h2>Start New Task</h2>
+
+                <form id="timesheet-form">
+
+                    <div class="form-grid">
+
+                        <textarea id="timesheet-task"
+                                  placeholder="Enter your task description"
+                                  rows="4"
+                                  maxlength="1000"
+                                  required></textarea>
+
+                    </div>
+
+                    <button type="submit"
+                            id="start-task-btn"
+                            class="primary-btn">
+
+                        Start Task
+
+                    </button>
+
+                    <button type="reset"
+                            class="secondary-btn">
+
+                        Clear
+
+                    </button>
+
+                </form>
+
+                <p id="active-task-message"></p>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>My Timesheet History</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Task</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Total Hours</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="timesheet-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYSLIPS -->
+
+        <section id="payslips" class="section" hidden>
+
+    <h2>Payslip Management</h2>
+
+    <div class="panel">
+
+        <h2>Request Payslip</h2>
+
+        <form id="payslip-form">
+
+            <div class="form-grid">
+
+                <div>
+
+                    <label for="payslip-month">
+                        Select Month
+                    </label>
+
+                    <select id="payslip-month" required>
+
+                        <option value="">Select Month</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="payslip-year">
+                        Enter Year
+                    </label>
+
+                    <input type="number"
+                           id="payslip-year"
+                           placeholder="Enter year"
+                           min="2000"
+                           step="1"
+                           required>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    id="request-payslip-btn"
+                    class="primary-btn">
+
+                Request Payslip
+
+            </button>
+
+            <button type="reset"
+                    class="secondary-btn">
+
+                Clear
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>My Payslip History</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="payslip-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="/js/employee.js"></script>
+
+</body>
+
+</html>

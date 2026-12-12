@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workforce Management | Login</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="brand">WMS</div>
+
+    <h1>Workforce Management</h1>
+    <p class="subtitle">Sign in to your account</p>
+
+    <div class="error" th:if="${param.error}">
+        Invalid email or password.
+    </div>
+
+    <div class="success" th:if="${param.logout}">
+        You have logged out successfully.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Email Address</label>
+        <input type="email"
+               name="username"
+               placeholder="Enter your email"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit">Sign In</button>
+
+    </form>
+
+    <p class="footer">Workforce Management System</p>
+
+</div>
+
+</body>
+</html>

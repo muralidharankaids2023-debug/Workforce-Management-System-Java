@@ -1,0 +1,41 @@
+# Maven build files
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+*.iml
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+secrets/
+*.pem
+*.key
+*.jks
+*.p12
+
+# Log files
+*.log
+logs/
+
+# Uploaded files and database backups
+uploads/
+*.sql
+*.pdf
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Compiled files
+*.class
+HELP.md

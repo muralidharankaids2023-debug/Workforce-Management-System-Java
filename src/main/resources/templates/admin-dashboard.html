@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <title>Admin Dashboard | WMS</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <h2>WMS Admin</h2>
+
+    <nav>
+        <button class="nav-btn active"
+                onclick="showSection('dashboard', this)">
+            Dashboard
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('employees', this)">
+            Employees
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('leaves', this)">
+            Leave Management
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('holidays', this)">
+            Holidays
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('timesheets', this)">
+            Timesheets
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('payslips', this)">
+            Payslips
+        </button>
+    </nav>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout-btn" type="submit">
+            Logout
+        </button>
+    </form>
+
+</aside>
+
+<main class="main-content">
+
+    <header>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome back, Admin!</p>
+    </header>
+
+    <p id="error-message" role="alert"></p>
+
+    <section id="dashboard" class="section">
+
+        <div class="cards">
+
+            <div class="stat-card">
+                <p>Total Employees</p>
+                <h2 id="employee-count">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Leaves</p>
+                <h2 id="leave-count">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Holidays</p>
+                <h2 id="holiday-count">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Timesheets</p>
+                <h2 id="timesheet-count">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Payslips</p>
+                <h2 id="payslip-count">--</h2>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <h2>Workforce Overview</h2>
+            <p>Manage your employees and daily operations.</p>
+        </div>
+
+    </section>
+
+<section id="employees" class="section" hidden>
+
+    <h2>Employee Management</h2>
+
+    <div class="panel">
+
+        <h2 id="employee-form-title">Add Employee</h2>
+
+        <form id="employee-form">
+
+            <input type="hidden" id="employee-id">
+
+            <div class="form-grid">
+
+                <input type="text" id="employee-name"
+                       placeholder="Full Name" required>
+
+                <input type="email" id="employee-email"
+                       placeholder="Email Address" required>
+
+                <input type="tel" id="employee-phone"
+                       placeholder="Phone Number">
+
+                <input type="text" id="employee-department"
+                       placeholder="Department">
+
+                <input type="text" id="employee-designation"
+                       placeholder="Designation">
+
+                <input type="text" id="employee-address"
+                       placeholder="Address">
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Save Employee
+            </button>
+
+            <button type="button" class="secondary-btn"
+                    onclick="resetEmployeeForm()">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Employee List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="employee-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    <section id="leaves" class="section" hidden>
+
+    <h2>Leave Management</h2>
+
+    <div class="panel">
+
+        <h2>Employee Leave Requests</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee Name</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="leave-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    <section id="holidays" class="section" hidden>
+
+    <h2>Holiday Management</h2>
+
+    <div class="panel">
+
+        <h2 id="holiday-form-title">Add Holiday</h2>
+
+        <form id="holiday-form">
+
+            <input type="hidden" id="holiday-id">
+
+            <div class="form-grid">
+
+                <input type="text"
+                       id="holiday-name"
+                       placeholder="Holiday Name"
+                       required>
+
+                <input type="date"
+                       id="holiday-date"
+                       required>
+
+                <input type="text"
+                       id="holiday-description"
+                       placeholder="Description">
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Save Holiday
+            </button>
+
+            <button type="button"
+                    class="secondary-btn"
+                    onclick="resetHolidayForm()">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Holiday List</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Holiday Name</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="holiday-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    <section id="timesheets" class="section" hidden>
+
+    <h2>Timesheet Management</h2>
+
+    <div class="panel">
+
+        <h2>Employee Timesheets</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee Name</th>
+                    <th>Task</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="timesheet-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    <section id="payslips" class="section" hidden>
+
+    <h2>Payslip Management</h2>
+
+    <div class="panel">
+
+        <h2>Employee Payslip Requests</h2>
+
+        <p>Upload PDF payslips for pending employee requests.</p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="payslip-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+
+<script src="/js/admin.js"></script>
+
+</body>
+</html>
